@@ -1795,6 +1795,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#encryption-by-backup-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption by backup type
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#choose-the-backup-type" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2032,6 +2043,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#encryption-by-backup-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption by backup type
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#choose-the-backup-type" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2107,6 +2129,9 @@
 <p>This how-to covers manual backup and restore in Basic and Pro. Enterprise uses the
 separate <a href="../enterprise-backup-restore/">Enterprise procedure</a> for PostgreSQL and
 its worker.</p>
+<h2 id="encryption-by-backup-type">Encryption by backup type<a class="headerlink" href="#encryption-by-backup-type" title="Permanent link">&para;</a></h2>
+<p>Complete manual backups support optional AES-256-GCM encryption in Basic and Pro. This does not require the Pro entitlement for scheduled backup targets. <strong>Database only</strong> creates a diagnostic ZIP; its encryption option is unavailable. Enterprise uses the separate worker/PostgreSQL workflow with encryption configured on the backup target.</p>
+<p>Export the recovery key before starting an encrypted complete backup and store it separately from the backup set.</p>
 <h2 id="choose-the-backup-type">Choose the backup type<a class="headerlink" href="#choose-the-backup-type" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Administration → Backups → Quick Backup</strong>:</p>
 <ul>

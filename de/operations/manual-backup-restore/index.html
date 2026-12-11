@@ -1795,6 +1795,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#verschlusselung-nach-sicherungsart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verschlüsselung nach Sicherungsart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sicherungsart-wahlen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2032,6 +2043,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#verschlusselung-nach-sicherungsart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verschlüsselung nach Sicherungsart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sicherungsart-wahlen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2107,6 +2129,9 @@
 <p>Dieses How-to gilt für die manuelle Sicherung und Wiederherstellung in Basic und
 Pro. Enterprise verwendet für PostgreSQL und den Worker den separaten
 <a href="../enterprise-backup-restore/">Enterprise-Ablauf</a>.</p>
+<h2 id="verschlusselung-nach-sicherungsart">Verschlüsselung nach Sicherungsart<a class="headerlink" href="#verschlusselung-nach-sicherungsart" title="Permanent link">&para;</a></h2>
+<p>Die vollständige manuelle Sicherung kann in Basic und Pro optional mit AES-256-GCM verschlüsselt werden. Dafür ist keine Pro-Freigabe für geplante Sicherungsziele erforderlich. Die Variante <strong>Nur Datenbank</strong> erzeugt eine Diagnose-ZIP; die Verschlüsselungsoption ist in diesem Modus nicht verfügbar. Enterprise verwendet den getrennten Worker-/PostgreSQL-Ablauf mit am Sicherungsziel eingestellter Verschlüsselung.</p>
+<p>Exportieren Sie den Recovery-Key vor dem Start einer verschlüsselten Komplettsicherung und verwahren Sie ihn getrennt vom Sicherungsset.</p>
 <h2 id="sicherungsart-wahlen">Sicherungsart wählen<a class="headerlink" href="#sicherungsart-wahlen" title="Permanent link">&para;</a></h2>
 <p>Öffnen Sie <strong>Administration → Sicherungen → Quick Backup</strong>:</p>
 <ul>
