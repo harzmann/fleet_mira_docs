@@ -518,6 +518,29 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#51-domain-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Domain dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-archive-files-and-import-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Archive files and import results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Archive files and import results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#import-and-status" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -544,6 +567,22 @@
     <span class="md-ellipsis">
       
         Backup status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-data-coverage-and-calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Data coverage and calendar
       
     </span>
   </a>
@@ -765,6 +804,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#expensespay-plugin-development-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expenses/Pay plugin: development status
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -868,6 +918,34 @@
     
   
     Tachodata evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/tachodata-archiving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachograph archiving
   
 
     
@@ -2491,6 +2569,29 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#51-domain-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Domain dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-archive-files-and-import-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Archive files and import results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Archive files and import results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#import-and-status" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2517,6 +2618,22 @@
     <span class="md-ellipsis">
       
         Backup status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-data-coverage-and-calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Data coverage and calendar
       
     </span>
   </a>
@@ -2738,6 +2855,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#expensespay-plugin-development-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expenses/Pay plugin: development status
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2845,10 +2973,51 @@
 <em>Figure: Scheduled and manually executable download tasks.</em></p>
 <p>In strict mode, a terminal file is not marked as processed or deleted until its cloud copy is verified.</p>
 <h2 id="5-tachodata-archive">5. Tachodata Archive<a class="headerlink" href="#5-tachodata-archive" title="Permanent link">&para;</a></h2>
+<h3 id="51-domain-dashboard">5.1 Domain dashboard<a class="headerlink" href="#51-domain-dashboard" title="Permanent link">&para;</a></h3>
+<p>Explicitly opening <strong>Tachograph data archive</strong> always focuses the <strong>Domain dashboard</strong>, even when other archive work tabs are already open. <strong>Open archiving overview</strong> on the main dashboard also leads here. Existing workspaces are reused; work tabs can be moved and closed.</p>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>Contents and direct destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Download deadlines</td>
+<td>Overdue, due-today and upcoming downloads; continue to filtered action required.</td>
+</tr>
+<tr>
+<td>Data coverage</td>
+<td>Objects with archive coverage gaps, objects that cannot be evaluated and automatic expected periods; continue to data coverage.</td>
+</tr>
+<tr>
+<td>Data quality</td>
+<td>Quarantine, missing assignments and parser errors; continue to appropriately filtered archive files.</td>
+</tr>
+<tr>
+<td>Action required</td>
+<td>Prioritised findings; open the corresponding archiving record or file.</td>
+</tr>
+<tr>
+<td>Recent imports</td>
+<td>Recent import runs and their results; open a run or the existing task management workspace.</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>Verified, pending, failed and unconfigured backups; continue to the relevant archive view.</td>
+</tr>
+</tbody>
+</table>
+<p>Figures in different widgets may refer to the same objects and must not be added into one overall error count. Original storage, checks, assignment, data coverage and backup remain separate statements.</p>
+<p><strong>Basic</strong> uses the fixed default layout. In <strong>Pro and Enterprise</strong>, <strong>Configure dashboard</strong> lets you add or remove widgets, move them and restore defaults. The layout is saved per user independently of the main dashboard. Existing permissions and licence boundaries still apply.</p>
+<p>Left navigation groups <strong>Overview</strong> (domain dashboard, action required), <strong>Evidence</strong> (archive files, data coverage, calendar) and <strong>Operations</strong> (import runs). Open and double-click take drivers and vehicles to their archiving record with <strong>Coverage, Files and History</strong>; file-related problems open the file or its check details. Findings disappear when their causes are resolved.</p>
+<p><strong>DLTNG remains the preferred intake path.</strong> Opening task management does not start device retrieval. Manual DDD-file import remains available; direct driver-card reading is outside this primary area.</p>
+<h3 id="52-archive-files-and-import-results">5.2 Archive files and import results<a class="headerlink" href="#52-archive-files-and-import-results" title="Permanent link">&para;</a></h3>
 <p><img alt="Tachodata archive" src="../assets/screenshots/tachodata-archive.png" />
 <em>Figure: Filterable C/M tachodata archive with status columns.</em></p>
 <p>The archive contains driver-card C files and vehicle-unit M files. Filter by date, name, driver/vehicle, file type, generation, parser status, signature status, deletion state or backup state.</p>
-<h3 id="import-and-status">Import and status<a class="headerlink" href="#import-and-status" title="Permanent link">&para;</a></h3>
+<h4 id="import-and-status">Import and status<a class="headerlink" href="#import-and-status" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Import DDD files</strong> accepts one or more local files.</li>
 <li>Content determines C/M type; the filename is only a hint.</li>
@@ -2856,15 +3025,21 @@
 <li><code>VALID</code> means all available signatures and the chain could be verified.</li>
 <li><code>INVALID</code> or <code>UNVERIFIABLE</code> places the file in quarantine; it remains viewable and exportable but cannot drive trusted links or combined evaluations.</li>
 </ul>
-<h3 id="open-export-and-delete">Open, export and delete<a class="headerlink" href="#open-export-and-delete" title="Permanent link">&para;</a></h3>
+<h4 id="open-export-and-delete">Open, export and delete<a class="headerlink" href="#open-export-and-delete" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Double-click or choose <strong>Open analysis</strong> to open the C or M analysis.</li>
 <li>One selected row exports the original DDD; several rows or the current view export a ZIP.</li>
 <li>Logical deletion requires a reason and is recorded in audit. It does not automatically delete a verified cloud backup.</li>
 <li><strong>Details / Signature / Audit</strong> explains hashes, parser warnings, signature sections and history.</li>
 </ul>
-<h3 id="backup-status">Backup status<a class="headerlink" href="#backup-status" title="Permanent link">&para;</a></h3>
+<h4 id="backup-status">Backup status<a class="headerlink" href="#backup-status" title="Permanent link">&para;</a></h4>
 <p><code>Verified</code> is shown only after complete upload and remote hash verification. Use the context menu to retry, verify or restore a file. Backup errors are also linked from the dashboard.</p>
+<p><strong>Entire inventory</strong> is the default period scope. Archiving date and contained data period are separate filters. Technical filters are available under <strong>More filters</strong>, and additional columns remain available through column configuration. <strong>Clear object filter</strong> removes a driver/vehicle navigation filter. Widths remain automatic until you resize a column manually; <strong>Reset columns</strong> restores automatic sizing.</p>
+<p><strong>Import runs</strong> separates intake, historical parser/signature checks, assignment and current backup status. Duplicates, quarantine, errors and unprocessed files remain traceable. <strong>Archived</strong> does not automatically mean usable or externally backed up. Manual imports open their result work tab; automatic imports do not interrupt work.</p>
+<h3 id="53-data-coverage-and-calendar">5.3 Data coverage and calendar<a class="headerlink" href="#53-data-coverage-and-calendar" title="Permanent link">&para;</a></h3>
+<p>Each day within the expected period needs at least one usable, assigned C or M file containing that day. Both boundary dates count and overlapping periods are combined. January and March files leave February as a gap. C and M evidence do not replace one another. Uncertain sources remain <strong>not evaluable</strong>; missing data never means rest time.</p>
+<p>Covered days have <strong>green</strong> tiles and gaps <strong>red</strong> tiles in the month or year calendar; selection retains an outline. Tooltips and day status explain affected intervals, sources and time basis. Vehicles are sorted by registration and selection survives work-tab changes. Download deadlines and backup status are assessed separately.</p>
+<p>An automatic start follows the earliest reliable data start and expands when older data arrives. Time before that start is not evaluated. Authorised users can revise separate expected periods with a mandatory reason. See the <a href="../guide/tachodata-archiving/">tachograph archiving guide</a> for further workflows and permissions.</p>
 <h2 id="6-driver-card-analysis">6. Driver-card analysis<a class="headerlink" href="#6-driver-card-analysis" title="Permanent link">&para;</a></h2>
 <p>The header identifies the driver, card number and selected archive file. The analysis always uses the selected C file as its base.</p>
 <p><img alt="Driver-card day timeline" src="../assets/screenshots/drivercard-analysis.png" />
@@ -3120,6 +3295,8 @@
 </table>
 <p>For administrator-level recovery, continue with the <a href="../administrator-integration-guide/">Administrator and integrator guide</a>.</p>
 <p>Application-wide action-bar and function-icon standardization is documented in the <a href="../guide/ui-rollout-report/">UI rollout report</a>, including every covered program point.</p>
+<h2 id="expensespay-plugin-development-status">Expenses/Pay plugin: development status<a class="headerlink" href="#expensespay-plugin-development-status" title="Permanent link">&para;</a></h2>
+<p>After activation by Administration, the reviewed Python package can provide a separate area for expenses, hours and time accounts. The revision based on public Modulon references is undergoing technical acceptance. Productive approvals and payroll exports remain blocked until documented professional rule approval. Workflows, confirmed reference-place stays, minute-accurate night boundaries and overtime compensation are described in the <a href="../guide/expenses/">expense guide</a>.</p>
 
 
 

@@ -1,0 +1,2249 @@
+
+<!doctype html>
+<html lang="de" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Benutzer-, Administratoren- und Integrationsdokumentation für FLEET Mira">
+      
+      
+      
+        <link rel="canonical" href="https://harzmann.github.io/fleet_mira_docs/de/connector-framework/python-sdk-v1/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../connector-framework/python-sdk-v1/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="de">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Python-Plugin-SDK: offene Aktionsverträge und Host-API - FLEET Mira Dokumentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/image-lightbox.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#python-plugin-sdk-offene-aktionsvertrage-und-host-api" class="md-skip">
+          Zum Inhalt
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Kopfzeile">
+    <a href="../../" title="FLEET Mira Dokumentation" class="md-header__button md-logo" aria-label="FLEET Mira Dokumentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FLEET Mira Dokumentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Python-Plugin-SDK: offene Aktionsverträge und Host-API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sprache wechseln">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../connector-framework/python-sdk-v1/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Suche" placeholder="Suche" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Suche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Zurücksetzen" aria-label="Zurücksetzen" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Suche wird initialisiert
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="FLEET Mira Dokumentation" class="md-nav__button md-logo" aria-label="FLEET Mira Dokumentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FLEET Mira Dokumentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../product-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produktübersicht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benutzerhandbuch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detaillierte Anleitungen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Detaillierte Anleitungen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/material3-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Material-3-Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/tachodata-overviews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachodaten-Auswertungen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/tachodata-archiving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachograph archiving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/drivercard-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fahrerkarten-Auswertung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/vehicle-unit-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Massenspeicher-Auswertung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/deadlines-record-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fälligkeiten und Akten-Dokumente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/license-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Führerscheinkontrolle und RFID/NFC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/vehicle-costs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fahrzeugkosten und Gutschriften
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/foreign-invoices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fremdrechnungen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/leasing-contracts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leasingverträge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/einvoice-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E-Rechnung und XRechnung importieren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/cost-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kostenanalyse und Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/violation-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verstoß-Dashboard und Fahrerbelehrungen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/report-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Berichts-Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/position-maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positionskarten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/traffic-offence-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verkehrsverstöße-Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/workshop-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Werkstatt-Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administrator-integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administratoren- und Integratorenhandbuch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schnittstellen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Schnittstellen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fleet-mira-api-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FleetMiraApi-Dienst
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/drivercard-rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DriverCard REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/device-rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geräte-REST-API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/mobile-fleet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobiler Fuhrpark und Historien
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/mobile-fsk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile Führerscheinkontrolle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/accounting-rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FiBu REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrationen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrationen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/accounting-csv-zip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FiBu CSV/ZIP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/drivercard-parser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachographen-Parser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/gps-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPS-server.net-Telematik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connector Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connector Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework-Übersicht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer-handbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entwicklerhandbuch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customer-concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produktbeschreibung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../product-flyer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produktflyer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architektur
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architektur
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/database-schema-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datenbankschema V2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/tachograph-data-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachographendaten: Speicherung und Zugriff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/async-ui-background-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchrone UI und Hintergrunddienste
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/administration-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Einheitliches Administrations-UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/workshop-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Werkstatt-Architektur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/enterprise-tenants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise-Tenantkonzept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Betrieb
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Betrieb
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/cloud-backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archivierung, Backup und Wiederherstellung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/manual-backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to Datensicherung und Wiederherstellung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/enterprise-backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise-Backup und Wiederherstellung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/enterprise-installation-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise-Installationsanleitung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/enterprise-licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise-Lizenzierung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/traffic-offence-administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verkehrsverstöße administrieren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/workshop-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Werkstatt-Faktura betreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhaltsverzeichnis">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhaltsverzeichnis
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trennung-der-verantwortungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trennung der Verantwortungen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wiederverwendeter-bestand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiederverwendeter Bestand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spesenherkunft-und-freigabe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spesenherkunft und Freigabe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weitere-auslieferungsgates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weitere Auslieferungsgates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Weitere Auslieferungsgates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aktualisierte-pakete-erneut-aktivieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aktualisierte Pakete erneut aktivieren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kompatible-aktivierung-ohne-ui-dateiprufung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kompatible Aktivierung ohne UI-Dateiprüfung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kalender-erst-bei-bedienung-erzeugen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kalender erst bei Bedienung erzeugen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aktueller-status-und-native-vorbereitung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aktueller Status und native Vorbereitung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schrittweiser-nativer-seitenaufbau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schrittweiser nativer Seitenaufbau
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archivierungsubersicht-und-sdk-anlageinventur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archivierungsübersicht und SDK-Anlageinventur
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="python-plugin-sdk-offene-aktionsvertrage-und-host-api">Python-Plugin-SDK: offene Aktionsverträge und Host-API<a class="headerlink" href="#python-plugin-sdk-offene-aktionsvertrage-und-host-api" title="Permanent link">&para;</a></h1>
+<p>Stand: 10. Dezember 2026, SDK 0.2.0. Der Ausbau zu freien Plugin-Aktionen ist
+implementiert und quellseitig geprüft. Die ursprüngliche vollständige Spesen-
+Produktauslieferung bleibt eine eigene, noch unvollständige Abnahme.</p>
+<h2 id="trennung-der-verantwortungen">Trennung der Verantwortungen<a class="headerlink" href="#trennung-der-verantwortungen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Schicht</th>
+<th>Verantwortung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDK</td>
+<td>Protokoll/Typen, generische Schemaprüfung, Handlerregistrierung, Daten-/UI-Client, begrenzter Prozesstransport und deklarative UI-Hilfen</td>
+</tr>
+<tr>
+<td>Plugin</td>
+<td>Eigene Python-Fachlogik, beliebige Aktionsnamen, Ein-/Ausgabeschemas, Fachcodes, eigene Datentypen, Ereignishandler und UI-Deskriptoren</td>
+</tr>
+<tr>
+<td>Mira-Host</td>
+<td>Aktueller Akteur, feste Datenbank/Installation/Mandant, Rechte/Lizenz, Datenabfrage, bestätigte Datenanlage, Paketdaten, Audit und native UI-Einbindung</td>
+</tr>
+</tbody>
+</table>
+<p>Es gibt keine Liste dreier Fachaktionen im SDK. Fachschemas und Rechenalgorithmen
+liegen in den beiden Referenzpaketen. Das öffentliche SDK-Wheel enthält keine
+Spesenberechnung und keine Fahrzeugexport-Fachlogik. Eine unabhängige Vorlage
+zeigt eigene Aktionen, Core-Abfrage, eigene Datensätze, UI-Aufruf und Ereignisse.
+Weitere Core-Ressourcen benötigen eine berechtigte Hostbindung, keine SDK-Änderung
+und keinen direkten SQL-Zugriff des Plugins.</p>
+<p><code>ExpansionHost</code> verbindet Registry, Rechte-/Lizenzregeln, Hostressourcen und den
+UI-Adapter. Neue Operationen werden nur in vertrauenswürdiger Komposition durch
+<code>HostOperation</code> registriert. Vor/nach Aufrufen werden Paketaktivierung, aktueller
+Benutzer-/Mandanten-/Sitzungskontext und Rechte geprüft. Bereits abgefragte konkrete
+Datensatzgrenzen werden vor Ergebnisveröffentlichung erneut geprüft. Eigene
+Datensätze sind nach Installation, Paket, Typ und Ersteller getrennt. Paketänderung
+mit verändertem Datenschema erfordert explizite Wartung statt stiller Umdeutung.</p>
+<h2 id="wiederverwendeter-bestand">Wiederverwendeter Bestand<a class="headerlink" href="#wiederverwendeter-bestand" title="Permanent link">&para;</a></h2>
+<p>Hostdaten stammen aus FleetRepository und bestehenden Fach-/Berichtsdiensten.
+Schreiboperationen verwenden normale Transaktionspfade, z. B.
+<code>save_vehicle_in_transaction</code>; Fachänderung, Idempotenzquittung und Metadatenaudit
+werden gemeinsam gespeichert. Rechte stammen aus PermissionService/UserSession,
+Audit aus FinanceRepository.audit. Es gibt keine zweite Rollenverwaltung oder Queue.
+Basic/Pro bleiben SQLite mit bestehender In-Prozess-Laufzeit; Enterprise bleibt
+fest mandantengebundenes PostgreSQL ohne SQLite-Ausweichstrecke.</p>
+<p><code>ExpansionUiHost</code> verwendet vorhandene gemeinsame Navigation, verzögerten
+Seitenaufbau, wiederverwendete schließ-/verschiebbare Tabs, gemeinsame Aktionsleisten
+und Tabellenoptik. Bestehende <code>ui_jobs</code> führen manuelle Aktionen aus; native UI-Aufrufe
+wechseln auf den Qt-Hauptthread. Sprachwechsel aktualisiert offene Pluginseiten
+und Navigation gemeinsam. Neue Hauptbereiche werden hierfür nicht erfunden.
+<code>ExpansionEvents</code> liefert berechtigte Hostereignisse über denselben Prozessaufruf;
+der normale Fach-/WorkerRuntime-Pfad entscheidet nach Commit über Veröffentlichung.
+Ein automatischer Journal-Watcher, zusätzliche Queue oder weiterer Dienst entsteht nicht.</p>
+<h2 id="spesenherkunft-und-freigabe">Spesenherkunft und Freigabe<a class="headerlink" href="#spesenherkunft-und-freigabe" title="Permanent link">&para;</a></h2>
+<p>Die Referenzlogik liegt im Plugin. Der Host importiert sie nicht. Für gespeicherte
+Berechnungen wird eine hostversiegelte Quittung aus verifizierter Prozessausführung
+verwendet: Eingabehash, Paket/Version/Artefakt, Aktion und fester Kontext sind gebunden.
+Freigabe bleibt eine eigene Hostaktion mit Bestätigungs-/Regel-/Rechteprüfung.
+Originalstände, Korrekturversionen und PDF/CSV bleiben unverändert nachvollziehbar.
+Der Benutzer bestätigte, dass keine fachlich freigegebenen Regeln/Sollfälle vorliegen;
+Regelkandidaten bleiben ungeprüft. Dieser Umbau ändert keine steuerlichen Sätze.</p>
+<h2 id="weitere-auslieferungsgates">Weitere Auslieferungsgates<a class="headerlink" href="#weitere-auslieferungsgates" title="Permanent link">&para;</a></h2>
+<p>Die Quellintegration ersetzt keine Installer-/Frozen-Auslieferung der Python-
+Laufzeit und keine regulär lizenzierte installierte Basic-/Pro-/Enterprise-Abnahme.
+Der ursprüngliche vollständige Spesen-Master/Detail-Editor, Exportprofilbearbeitung,
+alle Reise-Sonderfälle und fachlich freigegebene Jahres-/Auslandsregeln bleiben offen.
+Produktive Fremdpaketinstallation bleibt bis zum nachgewiesenen Windows-
+Isolationsmodell gesperrt; Prozesse und Signaturen allein ersetzen es nicht.</p>
+<p>DE/EN-Entwicklerhandbücher und ausführbare Beispiele: <code>sdk/python/</code>.
+Paritätsszenarien und Installed-UI-Katalog kennzeichnen Quellnachweise und offene
+installierte Gates getrennt. Der Bot-Auftrag bleibt unabhängig.</p>
+<h3 id="aktualisierte-pakete-erneut-aktivieren">Aktualisierte Pakete erneut aktivieren<a class="headerlink" href="#aktualisierte-pakete-erneut-aktivieren" title="Permanent link">&para;</a></h3>
+<p>Nach einem Update kann eine bisher aktive Erweiterung erneut <strong>Aktivieren</strong> anbieten. Der Host bindet die Freigabe an die konkreten Paketdateien, auch wenn ihre Versionsnummer gleich geblieben ist. Die reguläre Aktivierung behält vorhandene Plug-in-Daten. Erst danach ist <strong>Öffnen</strong> wieder verfügbar. Veraltete Aktivierungsnachweise werden nicht übernommen.</p>
+<h3 id="kompatible-aktivierung-ohne-ui-dateiprufung">Kompatible Aktivierung ohne UI-Dateiprüfung<a class="headerlink" href="#kompatible-aktivierung-ohne-ui-dateiprufung" title="Permanent link">&para;</a></h3>
+<p>Die erneute Aktivierung verwendet dieselbe vollständige Schemaprüfung wie der Speicheradapter. Gültige ältere CRUD-Tabellen ohne Abschlussmarker bleiben unverändert nutzbar; Tabellen mit Abschlussrechten oder geschützten Beziehungen benötigen weiterhin ihre vollständigen Schutzmechanismen. Ein Enterprise-Client erhält dadurch keine Wartungsrechte und führt keine unnötige Migration aus.</p>
+<p>Dateiintegrität, Vertragsprüfung, Katalogvorbereitung und Aktivierungsänderungen laufen im bestehenden UI-Hintergrundauftrag. Die Veröffentlichung prüft den aktuellen Kontext und den tatsächlich gültigen Aktivierungsnachweis erneut. Die Oberfläche verwendet ausschließlich die geprüfte Ansicht; jeder Plug-in-Aufruf prüft die tatsächlichen Paketdateien und Berechtigungen weiterhin frisch. Native Komponenten erhalten ihre Eltern direkt bei der Erzeugung und übernehmen Host-Schrift und Gestaltung ohne vorübergehende eigene Fenster. Installierte Reaktionszeitprüfungen bleiben verbindlich; Quelltests ersetzen sie nicht.</p>
+<h3 id="kalender-erst-bei-bedienung-erzeugen">Kalender erst bei Bedienung erzeugen<a class="headerlink" href="#kalender-erst-bei-bedienung-erzeugen" title="Permanent link">&para;</a></h3>
+<p>Datum- und DateTime-Felder erzeugen ihre nativen Kalender erst bei tatsächlicher Maus- oder Tastaturbedienung beziehungsweise ausdrücklichem Kalenderzugriff. Aufbau und Anzeige einer Ansicht erzeugen keine unbenutzten Kalender. Öffnen und Fokussieren behalten leere Werte bei; eine ausdrückliche Auswahl des bereits eingestellten Datums füllt ein leeres Feld und meldet genau eine Änderung. Die Reaktionszeit bleibt im installierten Programm gesondert nachzuweisen.</p>
+<h3 id="aktueller-status-und-native-vorbereitung">Aktueller Status und native Vorbereitung<a class="headerlink" href="#aktueller-status-und-native-vorbereitung" title="Permanent link">&para;</a></h3>
+<p>Die Erweiterungsverwaltung speichert den aktuellen Status getrennt von Übersetzungsschlüsseln: Eine verzögerte Sprachaktualisierung darf einen abgeschlossenen Vorgang nicht wieder als laufend anzeigen oder einen echten Fehler löschen. Filter- und Sprachwechsel verändern den fachlichen Status nicht. Die Prüfung umfasst alle 25 Sprachen sowie SQLite und PostgreSQL.</p>
+<p>Der Host lädt ausschließlich die festen vertrauenswürdigen SDK-Steuerelementmodule in einem abbrechbaren UI-Hintergrundauftrag vor; dabei entstehen keine Qt-Objekte und kein Plug-in-Backend wird im Host importiert. Ansichten werden weiterhin auf dem QApplication-Thread direkt mit ihrem nativen Arbeitsregister als Elterncontainer erzeugt. Eingebettete Ansichten übernehmen die Host-Schrift ohne Systemschrift-Abfrage oder Vorschau-Fontsetzung. Der Vorschau-Fallback bleibt auf eigenständige Entwicklungsfenster beschränkt. Installierte Reaktionszeit- und Lebenszyklusprüfungen bleiben erforderlich.</p>
+<p>Die gemeinsame Datengitter-Auswahl verwendet im nativen Mira-Host dessen bereits vorhandene Palette und den kontrastreichen Auswahl-Delegate. Wiederholte Einrichtung erzeugt keine zusätzlichen lokalen Auswahl-Stylesheets oder Qt-Stiländerungen für den gesamten Gitter-Unterbaum; bestehende lokale Layoutstile bleiben erhalten. Eigenständige Ansichten ohne Host-Design behalten das gemeinsame Auswahl-Stylesheet. Hell/Dunkel, aktive/inaktive Auswahl und farbige Statuszeilen werden visuell geprüft. Eine bestandene Quellprüfung ersetzt die noch offene installierte Reaktionszeitabnahme nicht.</p>
+<p>Ein synchroner nativer Darstellungsdurchlauf liest die aktuellen Aktionsrechte einmal und verwendet diesen Nachweis nur bis zum Ende desselben Durchlaufs. Er ist an die Kontextgeneration gebunden, übersteht keinen weiteren UI-Aufruf und autorisiert keine Hintergrundausführung. Plug-in-Aufruf und Host-Operationen behalten ihre frischen Prüfungen; ein Entzug zwischen Darstellung und Arbeitsbeginn verhindert die Ausführung. Datum- und DateTime-Felder öffnen ihren nativen Kalender mit Alt+Abwärts oder F4 über den Qt-Pfeilhandler. Öffnen und Escape behalten leere Werte; erst die ausdrückliche Kalenderauswahl meldet eine einzelne Änderung. Die Tests verwenden den tatsächlichen Tastaturweg statt des direkten Anzeigens eines privaten Qt-Popupfensters.</p>
+<p>Auch ein erneuter Eintritt in die Qt-Ereignisschleife innerhalb eines noch laufenden Aufrufs, etwa durch einen modalen Dialog, verwirft den Darstellungsnachweis. Ausgelieferte Prüf-Callbacks verfallen spätestens bei diesem Ereigniswechsel oder bei der Rückkehr aus dem Durchlauf. Die installierte Spesenfolge prüft Alt+Abwärts mit Escape und F4 mit Enter an einem leeren Datumsfeld des echten Stapeldialogs und stellt sicher, dass dadurch kein Stapel gestartet wird.</p>
+<h3 id="schrittweiser-nativer-seitenaufbau">Schrittweiser nativer Seitenaufbau<a class="headerlink" href="#schrittweiser-nativer-seitenaufbau" title="Permanent link">&para;</a></h3>
+<p>Der reguläre Host erstellt V2-Komponenten in kurzen Qt-Timer-Schritten auf dem GUI-Thread. Er ruft innerhalb des Konstruktors keine verschachtelte Ereignisschleife auf. Die Teilansicht bleibt deaktiviert und ihr Inhalt verborgen; Datenabruf und Initialaktion beginnen erst nach vollständiger Konstruktion und erneuter Rechteprüfung. Abmeldung, Kontextwechsel oder Rechteentzug verwerfen ausstehende Aufbauten und Updates. Verzögerte Updates dürfen gesperrte Aktionen nicht aktivieren.</p>
+<p>Der unabhängige Renderer bleibt standardmäßig synchron. Native Host-Adapter können <code>defer_build=True</code> mit einem Kontextwächter verwenden; <code>native_build_pending</code>, <code>native_ready</code>, <code>native_error</code>, <code>when_ready()</code> und <code>cancel_build()</code> beschreiben den Lebenszyklus. Native Widgets werden weiterhin von ihrem Qt-Elternobjekt ausgehend erzeugt. Während des Aufbaus eingehende Werte und Ausgaben werden bis zur erfolgreichen Freigabe zurückgehalten. Der Host bewahrt Öffnungsparameter und Registeridentitäten; die Initialaktion wird genau einmal ausgeführt. Plug-in-Python läuft unverändert isoliert. Das ersetzt keine erneute installierte UI-Abnahme.</p>
+<p>SDK-UI-Aufrufe aus dem isolierten Plug-in bestätigen Öffnen, Ausgabe und Teilaktualisierung erst nach abgeschlossenem nativen Aufbau und frischer Rechteprüfung. Ungültige Updates liefern weiterhin ihren Vertragsfehler; sie werden nicht vorzeitig quittiert. Der GUI-Thread bleibt während des Wartens frei. Das bloße Anfordern einer noch ungeöffneten Seite startet keine Initialaktion. Abmeldung beendet ausstehende Aufrufe sofort und verwirft verspätete Ergebnisse.</p>
+<p>Der Host hält vorübergehende Statusmeldungen und ihre Übersetzungsquelle zusammen aktuell. Nach abgeschlossenem Seitenaufbau oder erfolgreicher Aktion entfernt er auch die Übersetzungsquelle der Lade-/Fehlermeldung. Ein späterer Sprachwechsel darf keine abgeschlossene Meldung wieder anzeigen. Der Lebenszyklustest durchläuft alle 25 Sprachen unter SQLite und PostgreSQL; installierte Ergebnisse bleiben gesonderte Abnahmebelege.</p>
+<h2 id="archivierungsubersicht-und-sdk-anlageinventur">Archivierungsübersicht und SDK-Anlageinventur<a class="headerlink" href="#archivierungsubersicht-und-sdk-anlageinventur" title="Permanent link">&para;</a></h2>
+<p>Die Archivierungsübersicht, Datenabdeckung, Kalender und Importergebnisse verwenden die gemeinsamen Archive und vorhandenen Aufnahmewege. Das Bearbeiten eines Sollzeitraums ändert die versionierte Abdeckungskonfiguration eines bereits vorhandenen Fahrers oder Fahrzeugs; es legt weder Stammdaten noch Originalarchive an. Die aktuelle Projektion und ihre unveränderliche Revisionshistorie sind Konfigurations-/Auditmetadaten und im SDK-Anlageinventar ausdrücklich als <code>not_create</code> geprüft. Automatische Anfangszeiträume bleiben eine Worker-Projektion. Die vorhandenen SDK-Anlageverträge für Personal und Archivaufnahme bleiben maßgeblich; die neue Ansicht ergänzt keine öffentliche HTTP-Schnittstelle.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Zurück zum Seitenanfang
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 eh-systemhaus e.K. / Jörg Harzmann
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/image-lightbox.js"></script>
+      
+    
+  </body>
+</html>

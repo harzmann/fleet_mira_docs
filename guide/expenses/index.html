@@ -1,0 +1,2163 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User, administrator and integration documentation for FLEET Mira">
+      
+      
+      
+        <link rel="canonical" href="https://harzmann.github.io/fleet_mira_docs/guide/expenses/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../de/guide/expenses/" hreflang="de">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Expenses/Pay – plugin implementation status - FLEET Mira Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/image-lightbox.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#expensespay-plugin-implementation-status" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="FLEET Mira Documentation" class="md-header__button md-logo" aria-label="FLEET Mira Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FLEET Mira Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Expenses/Pay – plugin implementation status
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../de/guide/expenses/" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="FLEET Mira Documentation" class="md-nav__button md-logo" aria-label="FLEET Mira Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FLEET Mira Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../product-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detailed guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Detailed guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../material3-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Material 3 client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tachodata-overviews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachodata evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tachodata-archiving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachograph archiving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivercard-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driver-card analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle-unit-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle-unit analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deadlines-record-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deadlines and record documents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driving-licence checks and RFID/NFC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle-costs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle costs and credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foreign-invoices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foreign invoices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leasing-contracts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lease contracts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../einvoice-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E-invoice and XRechnung import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cost-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cost analysis and reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../violation-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Violation dashboard and driver instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../report-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Report dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../position-maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic-offence-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic-offence management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administrator-integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrator and integrator guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    APIs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fleet-mira-api-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FleetMiraApi service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/drivercard-rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DriverCard REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/device-rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/mobile-fleet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile fleet and history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/mobile-fsk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile licence checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/accounting-rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accounting REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/accounting-csv-zip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accounting CSV/ZIP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/drivercard-parser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachograph parser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/gps-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPS-server.net telematics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connector Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connector Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connector-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connector-framework/developer-handbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer handbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connector-framework/customer-concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Customer concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connector-framework/product-flyer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product flyer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/database-schema-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database schema V2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/tachograph-data-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachograph data storage and access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/async-ui-background-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous UI and background services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/administration-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent administration UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/workshop-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/enterprise-tenants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise tenant design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/cloud-backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archiving, backup and restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/manual-backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup and restore how-to
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/enterprise-backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise backup and restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/enterprise-installation-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise installation guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/enterprise-licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/traffic-offence-administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic-offence administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/workshop-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop accounting operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#approval-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approval and limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operating-confirmed-stays-and-overtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operating confirmed stays and overtime
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expense-permissions-and-storage-schema-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expense permissions and storage schema 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-journeys-and-storage-schema-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple journeys and storage schema 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batch-workflows-and-storage-schema-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch workflows and storage schema 7
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="expensespay-plugin-implementation-status">Expenses/Pay – plugin implementation status<a class="headerlink" href="#expensespay-plugin-implementation-status" title="Permanent link">&para;</a></h1>
+<p>Package <code>de.ehsystemhaus.mira.travel-expenses</code> owns the Python business logic. SDK 0.4 supplies generic data, storage, closure, file, report and UI functions. The current authenticated Modulon interface has not been inspected. The public reference and classification of each view are recorded in <code>architecture/travel-expenses-modulon-reference.json</code>.</p>
+<h2 id="operation">Operation<a class="headerlink" href="#operation" title="Permanent link">&para;</a></h2>
+<p>The annual overview follows the published year, search and driver-group order, with driver/month columns and document icons. A month opens its accounting record or prepares a draft from authorized tachograph data. The separate accounting view provides period actions. The hours view uses day columns and the published night windows.</p>
+<p>Day corrections do not alter DDD files. Travel times, reference point, country/place, meals, employee contributions and reasons are stored in the plugin. Missing information remains a review item. Card removal or rest does not establish a return home. A single position does not establish a POI stay.</p>
+<p>Employee profiles extend the authoritative Mira personnel reference. Targets are minutes per weekday; night boundaries support minutes; older SDK requests using whole hours remain supported. Supplements are contractual amounts, not an automatic assertion of tax exemption. Profile validity intervals currently cannot overlap. The contribution in the Mira personnel file uses the same authorized profiles.</p>
+<p>Optional automatic preparation requires explicit host confirmation. The shared worker processes one existing partial period or uncovered date range per job and continues the month/driver chain. The default retrospective window is three months. Basic/Pro catch up while the application runs; Enterprise uses the central worker. New data never rewrite closed periods. Disabled or replaced schedule grants must not revive.</p>
+<p>Export profiles select CSV/XLSX fields, encoding, delimiter and wage code. Files are linked to a record, stored in the customer database and downloaded through newly authorized handles. Backups and backend conversion include this data. CSV text is protected against formula execution; Profiles support configurable column names, order, text/number/date types, decimal separator and date format. Negative numbers remain numeric; text and headers are protected against formulas. XLSX numbers beyond 15 digits are rejected to prevent silent rounding. Certified payroll adapters require separate acceptance.</p>
+<h2 id="approval-and-limitations">Approval and limitations<a class="headerlink" href="#approval-and-limitations" title="Permanent link">&para;</a></h2>
+<p>Productive approval remains blocked: <code>rules/approvals.json</code> contains no professionally approved rule hashes. A caller-provided <code>approved_by</code> is not professional approval evidence. Synthetic cases are technical test data only. Closed record families use dedicated immutable markers; direct SQL and SDK modifications are rejected.</p>
+<p>Preparation uses consistent paginated tachograph snapshots with the personnel file's card/session mapping and C/M reconciliation. Conflicts and archive hashes remain intact. Bounds are 31 days and 8 MiB per source; internal scanning is limited to 100000 activities and 60000 positions. The older interface retains 3000 activities and 1000 positions. Compressed input snapshots verify SHA-256 and at most 12 MiB of decompressed data; their Base64 transfer is bounded to 700000 characters. Every exceeded bound fails without truncation. Selecting a shorter period bounds large sources. Live queries and snapshot pages require both driver and archive read rights. Professional acceptance of reference-place and overtime policies, installed legacy-migration validation and installed acceptance remain open. No current-screen identity or production approval is claimed.</p>
+<p>Documented layouts use <code>action_layout: native</code>: buttons remain in the declared form or dialog. The host does not move these actions into the general administration action bar. The explicit product requirement authorizes this deviation; authorization and technical action roles still apply. The export dialog shows export configuration, tenant/company and the selected driver with cancel/create-file actions. File creation remains blocked without a professionally approved closure.</p>
+<p>Legacy import copies one authorized historical expense revision per call into an immutable archive. Inputs/results, states, approval metadata and hashes remain traceable; leading original records are unchanged. The copy is the authorized public projection and grants no new tax approval. Repetition never creates a second copy of the same source version. Further records use the persisted cursor.</p>
+<p>The additional master-data workspace is an explicitly identified Mira addition. It saves new tariff versions with country/place rates and sources, calendars with holidays and optional target-time overrides, cyclic work schedules with an anchor date, reference places with minimum stays, and driver groups. Calendar and cycle times are minutes. New employee profiles select versions; shift targets apply first, followed by calendar overrides. Calculations store selected definitions and hashes in their input snapshot. Saving a tariff grants no professional or tax approval. A reference-place record does not establish a stay. Only explicitly confirmed stay times can apply the configured review, contractual pause or return effect.</p>
+<p>The package declares <code>ui.placement: primary</code> and receives its own primary area in the regular application window, with the shared IconNavbar, empty work tabs at session start and package/user-specific navigation state. The first sidebar opening initializes a view. Later data updates neither open nor focus another work tab.</p>
+<p>The additional master-data forms and history/recalculation dialog are Mira additions. Recalculating a draft resets day reviews; a closed family remains unchanged and receives a new correction draft. New source facts invalidate previous source confirmation. Changes to selected configuration are also detected. Retrying the same correction creates no second revision; an already superseded closure cannot produce another branch.</p>
+<p>Employee profiles open through the Open action or a grid double-click and save with version checks. New starts another dated assignment using the displayed initial values. Overlaps are rejected. Editing increases the profile version; existing input snapshots and closures remain unchanged. Prepared accounting adopts the new configuration only through recalculation. Retrying the same save request creates no additional version.</p>
+<p>Durable file receipts identify retries by target, filename and verified content instead of a temporary handle ID. Retrieving and persisting the same content therefore creates no second receipt. Different content under the same retry key is rejected.</p>
+<p>The time-account workspace stores opening, adjustment and reversal postings as immutable sealed bundles. Reversals never modify the original posting. A nonzero opening is permitted only before the first prepared period. Historical calculations include dated entries and previous period movements; manual account movements are not posted again when a period closes. This is a documented Mira addition.</p>
+<p>Tachograph sources use confirmed, canonically normalized driver-card assignments. An empty card assignment never broadens access. Dated time zones determine the UTC query bounds, which are included in the evidence. Automatic continuation jobs retain their original UTC reference instant across resume and year boundaries.</p>
+<p>The “Completed” header checks and saves all loaded daily versions atomically. Repeating an identical request does not create another version. Daily review is not tax approval and never bypasses the still-blocked productive acceptance.</p>
+<p>Daily corrections can store an individual company amount before meal deductions and a reasoned tax split. Unchanged older calls retain these values; changed travel facts invalidate a split that has not been confirmed again. Entering a tax-rule version never replaces professional package approval. After host confirmation, closure compares the master data, sealed account projections and locked normalized tachograph sources it uses inside its transaction.</p>
+<p>After preparing the selected lookback, the shared worker also visits every persisted period, one per job. It uses stable record boundaries rather than short-lived UI cursors. This also checks late tachograph imports outside the lookback. Changes remain durably pending until acknowledged. Drafts may be prepared again; closed periods receive only an idempotent change notice. Neither this check nor event acknowledgement approves an accounting period.</p>
+<p>Company and statutory rates have separate assignments. A company rate determines contractual payment and may apply no meal deduction, the statutory deduction, or a deduction based on its own full-day rate. Only statutory rates determine the tax-free ceiling. A manual daily allowance overrides the company amount and retains the statutory meal deduction used by earlier versions. National coverage requires an explicit declaration; an exact place rate takes precedence and ambiguous place rates remain blocked. The domestic candidate definition is based on section 9(4a) EStG (https://www.gesetze-im-internet.de/estg/__9.html) but still has no professional approval.</p>
+<p>Configuration evidence includes only overlapping employee profiles and, for the historical time account, approved preceding periods. Bundled default rules also participate in its digest. Future profiles and earlier open drafts do not change this evidence. Productive payroll exports independently verify professional package approval; a historical closure marker is insufficient. The <code>supplement_tax_approved</code> input is not approval authority. Until a professionally reviewed supplement-tax procedure is included, nonzero supplements block productive closure and export.</p>
+<p>Driver groups in the annual overview and hours selector use employee profiles valid in the selected year plus explicit legacy assignments. Group membership is resolved before pagination. Authorized people resources are read in batches of at most 100 IDs and the existing profile bounds are enforced explicitly. A changed matching population invalidates the previous group cursor rather than silently skipping records.</p>
+<p>Plugin storage schema 3 adds the <code>documents</code> table. Expense, hours and time-account reports are stored immutably with driver, period, revision, input digest and artifact reference. Closing a document record compares period and input versions after host confirmation. Repeating an identical request opens the same artifact; different intent under the same key is rejected. The document list displays 50 entries per page and opens PDFs in the native preview. The separate export list retains its existing save workflow. Draft reports remain explicitly marked for review or blocked pending professional approval. Only authorized maintenance adds the new table; existing accounting records are not rewritten.</p>
+<p>Manual work-time corrections open from the selected day on the hours tab. The native dialog displays existing intervals, local time and time zone, activity, reason and source confirmation. New, Remove, Close and Save have stable widget IDs; Enter saves. Changes replace only the declared interval in the calculation proposal. Original tachograph facts remain unchanged. A changed source or time zone invalidates confirmation. Unrecorded hours outside the interval still require review. The audit evidence retains the complete old interval even after removal. Closed periods permit these changes only through a new revision.</p>
+<p>Professional approval binds rule definitions as well as hashes of the calculation modules and packaged time-zone data. The shipped approval list remains empty. Stored daily values and their summary projections must match the proposal at closure. A correction uses the old revision's stored settlement postings, falling back to stored hour differences for legacy records without this field; never a recalculation using later program code. PDF reports likewise use stored daily values; document closure additionally verifies the complete day set and its versions.</p>
+<p>Removing a work interval uses explicit host confirmation. Refusal preserves the input, daily values and versions; a concurrent edit during confirmation rejects the stale command. An identical completed command replays its receipt without asking again. Stored period totals must also match the proposal at professional closure.</p>
+<p>Storage schema 4 adds <code>source_status</code> as a mutable observation index alongside immutable financial revisions. The shared worker compares source and configuration hashes and atomically records changes with version checks and audit. Reobserving identical content does not increase a version. Returning to the approved content clears the review requirement; another change is detected again. On load or refresh, the year overview and accounting list mark affected closures for review; the detail view displays “Review source data”. Financial values, approved daily records, input snapshots and closure markers remain unchanged. This is an identified Mira addition. The new table requires the existing backed-up maintenance path.</p>
+<h2 id="operating-confirmed-stays-and-overtime">Operating confirmed stays and overtime<a class="headerlink" href="#operating-confirmed-stays-and-overtime" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open Reference places in Master data and enter name, country, minimum stay and effect. Search for and select the authorized personnel record, then assign the place using the From/To dates. Multiple concurrently valid places are supported. Assignment alone creates no stay.</li>
+<li>Select a day in an accounting record and open Reference-place stays. Enter place, local start/end times, reason and confirmation, then save. The source tab pages through original position fixes. They never replace confirmation of the stay duration. Removal requires host consent.</li>
+<li>Set night boundaries in the profile’s Night section. Under Overtime select daily or calendar-month calculation, compensation, additional time above target and percentage. Monthly calculation requires a complete calendar month with one consistent policy. Existing drafts adopt changes only through explicit recalculation.</li>
+<li>In the hours tab, inspect overtime, cash payment and settlement posting separately. Cash compensation removes the base minutes from the account; time compensation may include a separate time bonus. The overtime report and account overview show separate components. Export profiles can select individual components.</li>
+</ol>
+<p>Results without professional clearance remain blocked. Draft reports never replace approval. Closed periods are corrected through a new revision. Detailed candidate policies are described in the SDK package guide (<code>sdk/python/docs/packages.en.md</code>).</p>
+<p>Period selection (Mira addition): month cells include every intersecting period, including year boundaries. One existing partial period opens directly; several partial periods open the same accounting list with driver/date filters. Corrections are grouped by their exact period; an old month entry resolves to the current revision. The list offers paginated driver selection, name search and an explicitly enabled date filter. Unchanged filters retain the current page and seek the selected settlement on its new page if rows move. New filters or deliberate paging start a new selection. Preparation uses the visible dates independently of whether the list date filter is enabled.</p>
+<p>Timezone boundaries: new drafts capture the dated profile timezones for the preceding and following date as well. The next date’s start bounds the preceding working day in UTC, so adjacent settlements use the same captured boundary. Timezone cutovers and irregular local midnight boundaries remain a dedicated review issue that ordinary day review cannot clear. Non-increasing boundaries, including certain date-line cutovers, are rejected. This is an explicitly unapproved contractual candidate model, not tax or employment-law approval. Stored closures and documents are not recalculated. Neighbouring profiles are included in versioned configuration evidence; changed settings require new preparation or a correction. Older standalone calculations without neighbour context remain supported.</p>
+<p>Automatic partial periods: each shared worker job processes the current revision of one existing partial period or one uncovered contiguous date range. Gaps receive separate drafts. The persisted month cursor and reference instant continue the next job; existing settlements are never overlaid by a full-month record. Overlapping distinct periods remain an error. Automation never grants professional approval.</p>
+<h2 id="expense-permissions-and-storage-schema-5">Expense permissions and storage schema 5<a class="headerlink" href="#expense-permissions-and-storage-schema-5" title="Permanent link">&para;</a></h2>
+<p>Administration → Extensions → Expenses/Payroll → Permissions separates read, edit, preparation, closure/time-account posting, reports/exports and master data. Settings apply per account and, in Enterprise, per customer membership. Denying a prerequisite removes dependent rights. Professional package approval and Core permissions remain additionally required.</p>
+<p>An empty month opens the filtered accounting list without creating records. Preparation is a separately authorized action. Schema 5 replaces former Core table policies with package-specific permissions; existing financial data, closure markers, documents and file bytes are preserved. Existing Enterprise databases are updated only through backed-up owner maintenance. Productive export also checks stored overtime cash for missing tax clearance.</p>
+<h2 id="multiple-journeys-and-storage-schema-6">Multiple journeys and storage schema 6<a class="headerlink" href="#multiple-journeys-and-storage-schema-6" title="Permanent link">&para;</a></h2>
+<p>“Journeys” opens a native dialog from the settlement with the current driver list, editing fields and change history. A journey records actual departure and return, timezone, reference point, overnight travel, known boundaries and a reasoned confirmation. Unknown boundaries explicitly identify continuation; tachograph activities and isolated positions never create a journey. Date controls use the journey timezone; tables use regional formatting and a separate timezone column. Both journey and change-history lists are paginated. This exact dialog arrangement is a Mira addition, not publicly evidenced Modulon identity.</p>
+<p>Saving only creates or changes the driver-bound journey fact. The current settlement draft is prepared again only after “Journeys and sources reviewed”, a reason and “Apply journeys”. A changed tachograph source requires preparation and review again. Every journey change retains before/after evidence and versions; pending changes display a source notice. Active journey boundaries cannot be edited again in the daily form. Places, meals and other daily facts still require explicit review. Cancellation requires genuine host confirmation and version checks. A journey outside the selected period is recorded again from the appropriate period; an erroneous earlier journey is cancelled with a reason.</p>
+<p>Calendar-day absence adds actual separate journey intervals and excludes gaps at home. Explicitly selected aggregation of a non-overnight journey across midnight assigns qualifying duration to the date with the larger share. Equal shares require explicit allocation. Actual calendar-day absence remains separate. Mixed allocation methods, unclear boundaries, return exactly at midnight and mismatching timezones remain review issues. Reference-place pauses affect actual journey intervals only. These candidate policies have no professional tax clearance.</p>
+<p>Schema 6 adds tenant-scoped <code>journeys</code> and <code>journey_events</code>. It adds no identities: driver references point to authorized Mira people. Migration uses backed-up maintenance and does not rewrite historical input snapshots, financial values, closure markers or PDF files. New snapshots bind the journey versions used; later closure compares the complete version set. Changes to shared journeys are detected in other periods during source/configuration review. Approved results remain unchanged and may require a new correction revision. Journey events have no independent financial seal; captured evidence in closed financial revisions and host audit remains immutable.</p>
+<p>Candidate policy sources: <a href="https://www.gesetze-im-internet.de/estg/__9.html">section 9 EStG</a> and <a href="https://lsth.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-25/III/inhalt.html">2026 wage-tax handbook, travel expenses, paragraph 47</a>. Handbook evidence consists of search excerpts; this does not establish a complete professional review. Productive tax approval and payroll exports remain blocked until documented rule acceptance.</p>
+<p>The “Journeys”, “History” and “Apply journeys” tabs separate editing, evidence and explicit application. The populated native dialog remains within an 800-pixel height. Empty date controls display no fabricated timestamps; journey boundaries are edited with visible whole seconds.</p>
+<h2 id="batch-workflows-and-storage-schema-7">Batch workflows and storage schema 7<a class="headerlink" href="#batch-workflows-and-storage-schema-7" title="Permanent link">&para;</a></h2>
+<p>The year overview supports selecting several drivers; the accounting list supports selecting several periods. “Batch processing” opens native preparation with From/To, run history, progress, Cancel and Resume. A run accepts up to 32 drivers and at most 31 days. Existing latest partial periods are reconciled; only uncovered contiguous ranges receive new drafts. A plan contains at most 128 individual steps. Each step uses the shared WorkerRuntime: local under Basic/Pro and central under Enterprise. Persisted generations fence delayed steps after cancellation. A running step may still finish; resumption finds it through its durable key. The worker never approves a settlement. Only the original user can control their worker grants; other authorized users can read the shared run.</p>
+<p>“Collective output” uses the explicitly selected settlements and their versions. One action generates at most three individual PDFs or atomically closes at most three periods with genuine host confirmation. Collective closure accepts at most one period per driver so time-account openings cannot silently become stale. Further periods for the same driver must be prepared or reviewed again after the earlier closure. The host rechecks sources, configuration, accounts, versions and complete results after confirmation. A failed check stores no partial closure or partial posting.</p>
+<p>One collective CSV/XLSX payroll export covers up to 32 closed periods and uses the stored export profile. Every period remains an authorization parent of the combined file. History and the file list reopen saved output; individual PDFs also appear in the existing document index. The immutable output run retains the profile and file evidence. Draft reports remain marked as unreviewed. Missing professional rule acceptance continues to block productive closures and payroll exports. Technical examples are not tax evidence.</p>
+<p>Schema 7 adds <code>batch_runs</code>, <code>output_runs</code> and <code>batch_closures</code>; historical financial values, closure markers, journeys and PDF bytes are preserved. The extension runs exclusively through existing backed-up table maintenance. Run control and generations are mutable operational data; output indexes and collective closure receipts are sealed atomically. These particular dialogs, limits and progress workflows are Mira additions. Public Modulon material does not establish their exact arrangement.</p>
+<p>Technical implementation evidence covers every Python module in the plugin, including preparation, closure, input/output processing and export. Adding or changing a module therefore requires matching new evidence. This does not replace professional review of rules and golden cases; the distributed candidate still has no such clearance.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 eh-systemhaus e.K. / Jörg Harzmann
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/image-lightbox.js"></script>
+      
+    
+  </body>
+</html>

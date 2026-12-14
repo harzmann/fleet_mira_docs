@@ -459,6 +459,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../guide/tachodata-archiving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tachograph archiving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guide/drivercard-analysis/" class="md-nav__link">
         
   
@@ -1401,6 +1429,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#python-sdk-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python SDK 0.2
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2042,6 +2081,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#python-sdk-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python SDK 0.2
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2108,6 +2158,8 @@
 <h2 id="about-these-documents">About these documents<a class="headerlink" href="#about-these-documents" title="Permanent link">&para;</a></h2>
 <p>The revised architecture accounts for the existing shared product runtime. Basic and Pro retain SQLite with an in-process worker; Enterprise uses PostgreSQL and the separate <code>FleetMiraWorker</code>. The expansion concept starts with Enterprise/Custom; enabling other editions requires explicit classification and testing.</p>
 <p>FLEET Mira is intended as the successor product. A permanent connection to the previous fleet system is outside the target architecture. Examples use general categories such as <strong>External system</strong>, <strong>ERP/Accounting</strong> and <strong>Telematics</strong>. Any required one-time data migration would be a separate project, not an ongoing connector.</p>
+<h2 id="python-sdk-02">Python SDK 0.2<a class="headerlink" href="#python-sdk-02" title="Permanent link">&para;</a></h2>
+<p>Own Python business logic, arbitrary actions and owned data contracts are implemented. The generic host supplies authorized queries/creation, owned storage, events and shared navigation integration. Reference business logic lives in the plugins. Installer/isolation evidence and the original complete expense-product acceptance remain separate open gates. <a href="python-sdk-v1/">Contract and integration status</a>.</p>
 
 
 
