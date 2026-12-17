@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/image-lightbox.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2232,13 +2232,13 @@
 
 
 <h1 id="install-and-configure-enterprise">Install and configure Enterprise<a class="headerlink" href="#install-and-configure-enterprise" title="Permanent link">&para;</a></h1>
-<p>This guide applies to <a href="../../enterprise/download/">beta9 R3</a>. Enterprise uses PostgreSQL and central identity management. Use only the Enterprise package on Windows Server, RDP and Citrix systems.</p>
+<p>This guide applies to <a href="../../enterprise/download/">1.1.0-beta10 (2026-12-17)</a>. Enterprise uses PostgreSQL and central identity management. Use only the Enterprise package on Windows Server, RDP and Citrix systems.</p>
 <h2 id="1-plan-topology-and-requirements">1. Plan topology and requirements<a class="headerlink" href="#1-plan-topology-and-requirements" title="Permanent link">&para;</a></h2>
 <p><strong>All-in-one server:</strong> PostgreSQL, API, worker, archive service and provisioning service run on the same Windows server. A client can run in a user session there. There is no special combined runtime mode.</p>
 <ul>
-<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta9-20261125/FLEET-Mira-Enterprise-1.1.0-beta9-Setup-x64.exe">Download the Enterprise application setup</a></li>
-<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta9-20261125/FLEET-Mira-PostgreSQL-Server-1.1.0-beta9-Setup-x64.exe">Download the PostgreSQL Server setup</a></li>
-<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta9-20261125/SHA256SUMS.txt">Download SHA-256 checksums</a></li>
+<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/FLEET-Mira-Enterprise-1.1.0-beta10-Setup-x64.exe">Download the Enterprise application setup</a></li>
+<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/FLEET-Mira-PostgreSQL-Server-1.1.0-beta10-Setup-x64.exe">Download the PostgreSQL Server setup</a></li>
+<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/SHA256SUMS-Enterprise.txt">Download SHA-256 checksums</a></li>
 </ul>
 <p><strong>Distributed installation:</strong> Clients run on separate computers; server services remain independent components. Plan reachable database endpoints and server-bound file archives. The provisioning service belongs to the trusted server context; clients receive no administrative passwords.</p>
 <p>Decide before starting:</p>
@@ -2288,7 +2288,7 @@
 <li>Run the Enterprise installer elevated. On the server select the client if required, <strong>Fleet Mira Worker Windows service</strong> and <strong>Fleet Mira API Windows service</strong>.</li>
 <li>Supply the complete protected file for a new platform. Example:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">FLEET-Mira-Enterprise</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0-beta9-Setup-x64</span><span class="p">.</span><span class="n">exe</span> <span class="p">/</span><span class="n">TYPE</span><span class="p">=</span><span class="n">custom</span> <span class="p">/</span><span class="n">COMPONENTS</span><span class="p">=</span><span class="n">client</span><span class="p">,</span><span class="n">worker</span><span class="p">,</span><span class="n">api</span> <span class="p">/</span><span class="n">MIRACONFIG</span><span class="p">=</span><span class="s2">"C:\FleetMiraSetup\enterprise.ini"</span>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">FLEET-Mira-Enterprise</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0-beta10-Setup-x64</span><span class="p">.</span><span class="n">exe</span> <span class="p">/</span><span class="n">TYPE</span><span class="p">=</span><span class="n">custom</span> <span class="p">/</span><span class="n">COMPONENTS</span><span class="p">=</span><span class="n">client</span><span class="p">,</span><span class="n">worker</span><span class="p">,</span><span class="n">api</span> <span class="p">/</span><span class="n">MIRACONFIG</span><span class="p">=</span><span class="s2">"C:\FleetMiraSetup\enterprise.ini"</span>
 </code></pre></div>
 <ol>
 <li>Wait for successful completion. Setup creates a separate control database and the first central administrator. Customers are provisioned explicitly afterwards.</li>

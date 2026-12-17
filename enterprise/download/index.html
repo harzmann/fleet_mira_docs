@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/image-lightbox.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1960,6 +1960,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Current download: 1.1.0-beta10">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verify-current-downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify current downloads
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1971,9 +1988,10 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="Historical downloads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#verified-build-110-beta9-r3-8-november-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1983,15 +2001,20 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#verify-the-download" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#verify-historical-r3-downloads" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verify the download
+        Verify historical R3 downloads
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2027,14 +2050,22 @@
 <h2 id="current-download-110-beta10">Current download: 1.1.0-beta10<a class="headerlink" href="#current-download-110-beta10" title="Permanent link">&para;</a></h2>
 <p>Use the application and PostgreSQL installers from the same release. Release manifests record build identity, file sizes and checksums.</p>
 <ul>
-<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/FLEET-Mira-Enterprise-1.1.0-beta10-Setup-x64.exe">Enterprise application</a></li>
-<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/FLEET-Mira-PostgreSQL-Server-1.1.0-beta10-Setup-x64.exe">PostgreSQL Server</a></li>
-<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/SHA256SUMS.txt">SHA-256 checksums</a></li>
-<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/enterprise-build-manifest.json">Enterprise build manifest</a></li>
+<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/FLEET-Mira-Enterprise-1.1.0-beta10-Setup-x64.exe">Enterprise application</a></li>
+<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/FLEET-Mira-PostgreSQL-Server-1.1.0-beta10-Setup-x64.exe">PostgreSQL Server</a></li>
+<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/SHA256SUMS-Enterprise.txt">SHA-256 checksums</a></li>
+<li><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/enterprise-build-manifest.json">Enterprise build manifest</a></li>
 </ul>
-<p><a href="https://github.com/harzmann/fleet_mira_docs/releases/tag/v1.1.0-beta10">Release notes and all files</a></p>
+<p><a href="https://github.com/harzmann/fleet_mira_docs/releases/tag/enterprise-v1.1.0-beta10-20261217">Release notes and all files</a></p>
+<p>Validated build dated <strong>17 December 2026</strong>, source commit <code>894443d525ecfb54e7ff1325ae4934ed46202aec</code>. Isolated installation and recovery acceptance on VM106 and VM107 covers 162 named installed checks including native German and English workflows: 0 failures, 0 skipped checks. All 25 translation catalogues were compared with the build; this does not claim manual UI acceptance of every language and DPI setting.</p>
+<p>Both beta installers are not Authenticode-signed. Sizes are 828985302 bytes (Enterprise) and 365531770 bytes (PostgreSQL). The public manifest omits the local compiler path; installer files remain unchanged.</p>
+<h3 id="verify-current-downloads">Verify current downloads<a class="headerlink" href="#verify-current-downloads" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="n">-LiteralPath</span> <span class="p">.\</span><span class="n">FLEET-Mira-Enterprise</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0-beta10-Setup-x64</span><span class="p">.</span><span class="n">exe</span>
+<span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="n">-LiteralPath</span> <span class="p">.\</span><span class="n">FLEET-Mira-PostgreSQL-Server</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0-beta10-Setup-x64</span><span class="p">.</span><span class="n">exe</span>
+</code></pre></div>
+<p>Enterprise: <code>e102eeb8e5f027992809ba08ee7ec93894fbaea4ffe7a05113497b10e51024f7</code>.</p>
+<p>PostgreSQL: <code>3d67833b2a41b41a99f904500c74441b8127cc4e96ef2e29320e752c808e1264</code>.</p>
 <h2 id="historical-downloads">Historical downloads<a class="headerlink" href="#historical-downloads" title="Permanent link">&para;</a></h2>
-<h2 id="verified-build-110-beta9-r3-8-november-2026">Verified build: 1.1.0-beta9, R3, 8 November 2026<a class="headerlink" href="#verified-build-110-beta9-r3-8-november-2026" title="Permanent link">&para;</a></h2>
+<h3 id="verified-build-110-beta9-r3-8-november-2026">Verified build: 1.1.0-beta9, R3, 8 November 2026<a class="headerlink" href="#verified-build-110-beta9-r3-8-november-2026" title="Permanent link">&para;</a></h3>
 <p>Use both packages from the same release. The Enterprise client and server components share one codebase. Basic/Pro installers are not intended for Windows Server or terminal servers.</p>
 <table>
 <thead>
@@ -2073,7 +2104,7 @@
 </tbody>
 </table>
 <p><a href="https://github.com/harzmann/fleet_mira_docs/releases/tag/enterprise-1.1.0-beta9-r3-20261108">Release notes and all files</a></p>
-<h2 id="verify-the-download">Verify the download<a class="headerlink" href="#verify-the-download" title="Permanent link">&para;</a></h2>
+<h3 id="verify-historical-r3-downloads">Verify historical R3 downloads<a class="headerlink" href="#verify-historical-r3-downloads" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="n">-LiteralPath</span> <span class="p">.\</span><span class="n">FLEET-Mira-Enterprise</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0-beta9-Setup-x64</span><span class="p">.</span><span class="n">exe</span>
 <span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="n">-LiteralPath</span> <span class="p">.\</span><span class="n">FLEET-Mira-PostgreSQL-Server</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0-beta9-Setup-x64</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div>

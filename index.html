@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="stylesheets/image-lightbox.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2175,13 +2175,13 @@
 <p>For software developers and authorised integration partners, see the <a href="https://github.com/harzmann/fleet_mira_docs_dev">private German/English developer handbook</a>. Repository access is required; internal and external chapters both remain private.</p>
 <p>FLEET Mira brings device operations, compliant tachograph archiving, driver-card and vehicle-unit analysis, fleet records, driving-licence checks, deadlines, finance documents and verified cloud backup into one Windows application.</p>
 <h2 id="download-version-110-beta10">Download – version 1.1.0-beta10<a class="headerlink" href="#download-version-110-beta10" title="Permanent link">&para;</a></h2>
-<p><strong>Current build:</strong> FLEET Mira 1.1.0-beta10, dated 14 December 2026, for Windows x64. Downloads and build manifests for this beta are provided in the linked release.</p>
+<p><strong>Current build:</strong> Enterprise 1.1.0-beta10 dated 17 December 2026 for Windows x64; Basic/Pro retains the 14 December 2026 build. Enterprise packages are unchanged from completed installation and recovery acceptance.</p>
 <p><a class="md-button md-button--primary" href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/FLEET-Mira-Basic-Pro-1.1.0-beta10-Setup-x64.exe">Download Basic/Pro setup</a></p>
-<p><a class="md-button" href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/FLEET-Mira-Enterprise-1.1.0-beta10-Setup-x64.exe">Download Enterprise application setup</a></p>
-<p><a class="md-button" href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/FLEET-Mira-PostgreSQL-Server-1.1.0-beta10-Setup-x64.exe">Download Enterprise PostgreSQL Server setup</a></p>
+<p><a class="md-button" href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/FLEET-Mira-Enterprise-1.1.0-beta10-Setup-x64.exe">Download Enterprise application setup</a></p>
+<p><a class="md-button" href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/FLEET-Mira-PostgreSQL-Server-1.1.0-beta10-Setup-x64.exe">Download Enterprise PostgreSQL Server setup</a></p>
 <p>Basic/Pro is restricted to local Windows 10/11 console sessions and local SQLite storage. Enterprise uses PostgreSQL and supports Windows Server and terminal-server environments. Follow the <a href="operations/enterprise-installation-guide/">Enterprise installation guide</a> before using either Enterprise setup.</p>
-<p><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/harzmann/fleet_mira_docs/releases/tag/v1.1.0-beta10">Release notes and all files</a></p>
-<p>Build manifests: <a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/basic-pro-build-manifest.json">Basic/Pro</a> · <a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/enterprise-build-manifest.json">Enterprise</a></p>
+<p><a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/SHA256SUMS-Basic-Pro.txt">SHA-256 Basic/Pro</a> · <a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/SHA256SUMS-Enterprise.txt">SHA-256 Enterprise</a> · <a href="https://github.com/harzmann/fleet_mira_docs/releases/tag/enterprise-v1.1.0-beta10-20261217">Enterprise release</a> · <a href="https://github.com/harzmann/fleet_mira_docs/releases/tag/v1.1.0-beta10">Basic/Pro release</a></p>
+<p>Build manifests: <a href="https://github.com/harzmann/fleet_mira_docs/releases/download/v1.1.0-beta10/basic-pro-build-manifest.json">Basic/Pro</a> · <a href="https://github.com/harzmann/fleet_mira_docs/releases/download/enterprise-v1.1.0-beta10-20261217/enterprise-build-manifest.json">Enterprise</a></p>
 <div class="admonition warning">
 <p class="admonition-title">Unsigned beta release</p>
 <p>The setups are not yet code-signed, so Windows SmartScreen may display a warning. Enterprise background work runs in the standalone <code>FleetMiraWorker</code> Windows service; clients do not start an integrated worker. Microsoft Entra ID SSO is Beta and has not yet been validated end to end with a real customer tenant. A local emergency administrator must remain available.</p>
