@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-12-18T18:28:58.285151+00:00",
+  "generator": "scripts/build_quickstart_pdf.py",
+  "generator_sha256": "e658814fe7786534f976ef81acd1ff29de7fcd596e89d63a36f3bca5dca09f58",
+  "application_version": "1.1.0-beta10",
+  "documents": [
+    {
+      "language": "de",
+      "file": "downloads/fleet-mira-quickstart-de.pdf",
+      "sha256": "e492c0a0d170ff4a7f4f049426b8a811770023b2b924ab3901d536bee6d7feaf",
+      "bytes": 1185200,
+      "sources": [
+        {
+          "path": "docs/de/quickstart.md",
+          "sha256": "fb625a62a454e7d4e69a0320323d0f7e560a6848ea0748cb991c78ce6f73f180"
+        },
+        {
+          "path": "docs/de/assets/screenshots/archiving/dashboard.png",
+          "sha256": "a4afad8a374a7ab2ea0fb486e2bea0f5201253425d88270ee6d02ad9d2905993"
+        },
+        {
+          "path": "docs/de/assets/screenshots/archiving/import-result.png",
+          "sha256": "b3cabf01009308a9ac284ef32032e4fdd7dfd927385a96470f981813e2295218"
+        },
+        {
+          "path": "docs/de/assets/screenshots/archiving/files.png",
+          "sha256": "93aba0832fc7aa5d69e52704e347d199c3eef3d4e58071bffde0c74b24efe050"
+        },
+        {
+          "path": "docs/de/assets/screenshots/archiving/calendar-month.png",
+          "sha256": "419be2035760389699835bbc31ee5aacc6b4d321b547a655f04fc3b5e1a8c09c"
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "file": "downloads/fleet-mira-quickstart-en.pdf",
+      "sha256": "d06b6bf04d368e3a125705d0d647715b0302b2536706e8b6718a2b3ae91eee4f",
+      "bytes": 1177343,
+      "sources": [
+        {
+          "path": "docs/en/quickstart.md",
+          "sha256": "16ab804a9c2bce7b4617191aca2b5237529bc16209278e8927e65d3c99de05b4"
+        },
+        {
+          "path": "docs/en/assets/screenshots/archiving/dashboard.png",
+          "sha256": "d3de8dfd2bee552d182e0e334341d6f38cbe7becd3ac9b5de06d510fb7739933"
+        },
+        {
+          "path": "docs/en/assets/screenshots/archiving/import-result.png",
+          "sha256": "961eff6c3167b9876f3f089abea2075dcbee1cacec391f4b9d10374ae7dff933"
+        },
+        {
+          "path": "docs/en/assets/screenshots/archiving/files.png",
+          "sha256": "01d2237c1fa4bf34856297a015c9ecbaa27cda92b8dc7a561c4f672cb6f2fd2f"
+        },
+        {
+          "path": "docs/en/assets/screenshots/archiving/calendar-month.png",
+          "sha256": "0fe23a967893ebb1d67861b7a43c4444b38be45d7b3e8ed5e732aee6e70262b0"
+        }
+      ]
+    }
+  ]
+}
